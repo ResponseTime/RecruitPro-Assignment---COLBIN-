@@ -86,7 +86,7 @@ app.post("/login", async (req: Request, res: Response) => {
     if (!match) return res.status(400).json({ error: "Invalid credentials" });
 
     const token = jwt.sign({ email: user.EMAIL, id: user.ID }, SECRET_KEY, { expiresIn: "2h" });
-    res.status(200).json({ message: "Login successful", token });
+    res.status(200).json({ message: "Login successful", token, onboarded: user.ISONBOARDED });
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "Server error" });
